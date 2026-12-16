@@ -1,4 +1,4 @@
-Chart is a canvas; exact values are PNG images (base64) in inline script `points[].image`.
-Steps: open chart URL (<your chart URL from the exam page>), extract the inline script's points array,
-decode each base64 PNG, read the digits (bitmap font; viewed upscaled), cross-check with `bucket` (~25k per 5 buckets).
-Script: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', script) -> base64.b64decode -> PIL upscale montage -> read digits.
+Chart is a canvas; exact values are PNG images (base64) in the inline script's `points[].image`, shown in tooltips.
+Steps: 1) open chart URL "<your chart URL from the exam page>" 2) extract inline script, regex label+base64 PNG per point
+3) decode PNGs, upscale, read digits (cross-checked against bucket*5k height) 4) write report.json.
+Script: re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', script) -> base64.b64decode -> PNG -> read digits.
