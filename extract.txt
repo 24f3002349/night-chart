@@ -1,0 +1,6 @@
+The chart's inline script embeds each point's exact value as a base64 PNG (digits image) in a points array.
+Steps: 1) open chart URL "<your chart URL from the exam page>" in headless browser.
+2) read inline script, parse points JSON (label, bucket, image).
+3) decode each base64 PNG, upscale, read the 5 digits (visually; sanity-checked against bucket*5k bar height).
+4) write report.json mapping D01..D12 to the integers.
+Script: re.search(r'points":(\[.*?\])\};',s,re.S) -> json.loads -> base64.b64decode(image) -> save PNGs.
